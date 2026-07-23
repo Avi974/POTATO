@@ -57,7 +57,7 @@ select {
 }
 
 .options div {
-    margin-left: 1rem;;
+    margin-left: 1rem;
 }
 
 #app-holder {
@@ -145,7 +145,7 @@ select {
     color: cornflowerblue;
 }
 
-.progress {
+.progress-bar {
     height: 1.5rem;
     border-radius: 0.3rem;
 }

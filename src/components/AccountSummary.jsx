@@ -15,14 +15,20 @@ const DATA_KEYS = [
 function AccountSummary() {
 
     const [account, setAccount] = useState(null);
+    const [error, setError] = useState(false);
 
     useEffect(() => {
         loadAccount();
     }, [])
 
     const loadAccount = async () => {
-        const data = await endPoints.account();
-        setAccount(data);
+        try {
+            const data = await endPoints.account();
+            if (data) setAccount(data);
+        } catch (err) {
+            console.warn('Account data unavailable:', err.message);
+            setError(true);
+        }
     }
 
     return (
@@ -39,6 +45,17 @@ function AccountSummary() {
                         })
                     }
                 </div>
+            }
+            {
+                !account && (
+                    <div className='segment'>
+                        <p style={{ color: '#888', fontStyle: 'italic' }}>
+                            {error
+                                ? 'Backend unavailable — account data cannot be loaded right now.'
+                                : 'Loading account data...'}
+                        </p>
+                    </div>
+                )
             }
         </div>
     )
